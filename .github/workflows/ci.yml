@@ -174,6 +174,7 @@ jobs:
 
             test "$(uname -r)" = "${{ env.FREEBSD_VERSION }}" || { echo "FAIL: kernel is $(uname -r)" >&2; exit 1; }
             test "$(freebsd-version -u)" = "${{ env.FREEBSD_VERSION }}" || { echo "FAIL: userland is $(freebsd-version -u)" >&2; exit 1; }
+            if sysctl -n debug.witness.watch >/dev/null 2>&1; then echo "FAIL: kernel was built with WITNESS" >&2; exit 1; fi
 
             bash --version | head -1
             rsync --version | head -1

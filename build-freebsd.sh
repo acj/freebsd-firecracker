@@ -219,6 +219,7 @@ END
 
 # Disable debug options
 cat <<END >> /work/src/sys/amd64/conf/FIRECRACKER
+include "std.nodebug"
 nomakeoptions DEBUG
 nomakeoptions WITH_CTF
 END
