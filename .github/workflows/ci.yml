@@ -186,7 +186,7 @@ jobs:
                      /usr/sbin/ntpd /usr/sbin/ppp /usr/sbin/bsnmpd; do
               if [ -e "$f" ]; then echo "FAIL: $f should have been trimmed" >&2; exit 1; fi
             done
-            for f in /bin/sh /usr/sbin/sshd /sbin/init /usr/local/bin/bash /usr/local/bin/rsync; do
+            for f in /bin/sh /usr/sbin/sshd /sbin/init /usr/local/bin/bash /usr/local/bin/rsync /usr/local/sbin/pkg; do
               test -e "$f" || { echo "FAIL: $f is missing" >&2; exit 1; }
             done
             echo "trim assertions passed"
