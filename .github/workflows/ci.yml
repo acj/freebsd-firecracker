@@ -127,7 +127,7 @@ jobs:
           done
 
           scp setup-vm.sh build-freebsd.sh prepare-rootfs.sh freebsd-tsc-init.patch freebsd-mptables.patch freebsd.id_rsa.pub fbsd:/root/
-          ssh fbsd /root/setup-vm.sh
+          ssh fbsd FREEBSD_VERSION="${FREEBSD_VERSION}" /root/setup-vm.sh
           ssh fbsd df -h
 
       - name: Build FreeBSD rootfs and kernel
@@ -171,6 +171,10 @@ jobs:
           run-in-vm: |
             set -eux
             uname -a
+
+            test "$(uname -r)" = "${{ env.FREEBSD_VERSION }}" || { echo "FAIL: kernel is $(uname -r)" >&2; exit 1; }
+            test "$(freebsd-version -u)" = "${{ env.FREEBSD_VERSION }}" || { echo "FAIL: userland is $(freebsd-version -u)" >&2; exit 1; }
+
             bash --version | head -1
             rsync --version | head -1
             service -e
